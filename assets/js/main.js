@@ -112,3 +112,31 @@
     });
   }
 })();
+
+/* UMİ tanıtım penceresi (ana sayfa) ve #demo ile demo formunu açma */
+(function () {
+  var open = function (d) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+
+  // umi.html#demo gibi bağlantılarla gelindiyse demo formunu aç
+  var demo = document.getElementById('demo-modal');
+  if (demo && location.hash === '#demo') {
+    setTimeout(function () { open(demo); var n = demo.querySelector('input[name="name"]'); if (n) n.focus(); }, 300);
+  }
+
+  var promo = document.getElementById('umi-promo');
+  if (!promo) return;
+  var KEY = 'umi-promo-seen', DAYS = 3, seen = 0;
+  try { seen = parseInt(localStorage.getItem(KEY) || '0', 10); } catch (e) {}
+  if (seen && Date.now() - seen < DAYS * 864e5) return;
+
+  promo.addEventListener('click', function (e) {
+    if (e.target === promo || e.target.closest('[data-close]')) promo.close();
+  });
+  promo.addEventListener('close', function () {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  });
+  promo.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+  });
+  setTimeout(function () { open(promo); }, 1200);
+})();
