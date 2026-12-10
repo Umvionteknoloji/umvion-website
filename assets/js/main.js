@@ -1,3 +1,16 @@
+/* Ziyaret istatistiği: çerezsiz, kişisel veri tutmadan sayfa görüntüleme ve olay sayar */
+(function () {
+  var API = 'https://umvion-istatistik.serdox.workers.dev/t';   // istatistik Worker adresi
+  var live = /(^|\.)umvion\.com$/.test(location.hostname);
+  window.umvTrack = function (e) {
+    if (!live || e === '') return;
+    var body = JSON.stringify(e ? { e: e, p: location.pathname } : { p: location.pathname, r: document.referrer, w: window.innerWidth });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(API, body)) return; } catch (x) {}
+    try { fetch(API, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (x) {}
+  };
+  window.umvTrack();
+})();
+
 /* Umvion – site betikleri */
 (function () {
   // Mobil menü
@@ -52,6 +65,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
         .then(function (ok) {
           if (!ok) throw new Error();
+          if (window.umvTrack) umvTrack(form.closest('#demo-modal') && /UMİ/.test(document.querySelector('main') && document.querySelector('main').getAttribute('data-app') || '') ? 'umi-demo-gonder' : form.id === 'contact-form' ? 'iletisim-gonder' : '');
           form.reset(); form.hidden = true;
           if (done) { done.hidden = false; done.focus(); }
         })
@@ -136,7 +150,8 @@
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
   });
   promo.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+    a.addEventListener('click', function () {
+      if (window.umvTrack) umvTrack('umi-popup-tikla'); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
   });
-  setTimeout(function () { open(promo); }, 1200);
+  setTimeout(function () { open(promo); if (window.umvTrack) umvTrack('umi-popup-acildi'); }, 1200);
 })();

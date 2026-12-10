@@ -139,6 +139,7 @@
             '<p>Dekontunuz ve bilgileriniz bize ulaştı; özetini e-posta adresinize gönderdik. Ödemeniz hesabımıza geçtiğinde lisans işleminizi başlatıp size bilgi vereceğiz. Bildirim no: <b>' + d.ref + '</b></p>' +
             '<a class="btn btn--ghost" href="index.html">Ana sayfaya dön</a>';
           result.hidden = false; form.hidden = true; havale.hidden = true;
+          if (window.umvTrack) umvTrack('peplink-havale');
           document.querySelector('.pl-method').hidden = true;
           result.scrollIntoView({ block: 'start', behavior: 'smooth' });
         })
@@ -159,6 +160,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.success || !d.paymentPageUrl) throw new Error(d.message || '');
+        if (window.umvTrack) umvTrack('peplink-kart');
         location.href = d.paymentPageUrl;          // iyzico güvenli ödeme sayfası
       })
       .catch(function (e) {
