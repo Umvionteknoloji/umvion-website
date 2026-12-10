@@ -137,7 +137,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:
 header b{font-size:17px}header small{color:var(--soft);margin-left:8px}
 .ranges{display:flex;gap:6px;flex-wrap:wrap}.ranges a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:14px}
 .ranges a[aria-current]{border-color:var(--blue);color:var(--blue);background:#eef3fe;font-weight:600}
-main{padding:24px 0 48px}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+main{padding:12px 0 48px}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 h1{font-size:22px;margin:0}.live{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
 .live i{width:9px;height:9px;border-radius:50%;background:#12a672;box-shadow:0 0 0 4px rgba(18,166,114,.15)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi,.card{background:#fff;border:1px solid var(--line);border-radius:14px}
@@ -162,6 +162,13 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--soft);font-size:13px}
 .login input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #e3ebfd}.login button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:999px;background:var(--blue);color:#fff;cursor:pointer}
 .err{color:#9b2c22;background:#fdecea;border-radius:8px;padding:8px 10px;font-size:14px}
 .note{color:var(--muted);font-size:12px;margin-top:20px}
+.upd{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:12px;font-size:13px;color:var(--soft)}
+.upd button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;color:var(--soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.upd button i{width:8px;height:8px;border-radius:50%;background:#12a672;animation:pulse 2s ease-out infinite}
+.upd button[aria-pressed=false] i{background:#b8c2d9;animation:none}
+.upd small.stale{color:#9b2c22}.upd small.stale::after{content:' · bağlantı sorunu, tekrar denenecek'}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,166,114,.45)}70%,100%{box-shadow:0 0 0 8px rgba(18,166,114,0)}}
+@media(prefers-reduced-motion:reduce){.upd button i{animation:none}}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}}
 `;
 function page(title, body) {
@@ -206,20 +213,38 @@ function dailyChart(series) {
   }).join('');
   const table = `<details><summary>Tablo olarak göster</summary><table class="list">${series.map((s) => `<tr><td>${s.d.split('-').reverse().join('.')}</td><td class="n">${fmt(s.v)}</td><td class="n">${fmt(s.p)}</td></tr>`).join('')}</table></details>`;
   return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük ziyaretçi sayısı">${grid}${cols}</svg><div class="tip" id="tip"></div></div>${table}
-<script>(function(){var c=document.getElementById('chart'),t=document.getElementById('tip');
-function show(g){var r=g.getBoundingClientRect(),cr=c.getBoundingClientRect(),d=g.getAttribute('data-d').split('-').reverse().join('.');
-t.textContent='';var b=document.createElement('b');b.textContent=Number(g.getAttribute('data-v')).toLocaleString('tr-TR')+' ziyaretçi';
-var s=document.createElement('span');s.textContent=d+' · '+Number(g.getAttribute('data-p')).toLocaleString('tr-TR')+' sayfa görüntüleme';
-t.appendChild(b);t.appendChild(s);t.style.display='block';var x=r.left-cr.left+r.width/2-t.offsetWidth/2;x=Math.max(0,Math.min(x,cr.width-t.offsetWidth));
-t.style.left=x+'px';t.style.top='0px';}
-c.querySelectorAll('g.col').forEach(function(g){g.addEventListener('pointerenter',function(){show(g)});g.addEventListener('focus',function(){show(g)});
-g.addEventListener('pointerleave',function(){t.style.display='none'});g.addEventListener('blur',function(){t.style.display='none'});});})();</script>`;
+`;
 }
 
 const PAGE_NAMES = { '/': 'Ana sayfa', '/umi': 'Dijital Helpdesk (UMİ)', '/hizmetler': 'Hizmetlerimiz', '/hakkimizda': 'Hakkımızda', '/referanslar': 'Referanslar',
   '/iletisim': 'İletişim', '/peplink-lisans': 'Peplink lisans', '/tima': 'Tima', '/visita': 'Visita', '/offerta': 'Offerta', '/spesa': 'Spesa',
   '/gizlilik-politikasi': 'Gizlilik politikası', '/teslimat-ve-iade': 'Teslimat ve iade', '/mesafeli-hizmet-sozlesmesi': 'Mesafeli hizmet sözleşmesi' };
 const COUNTRY = { TR: 'Türkiye', DE: 'Almanya', US: 'ABD', GB: 'Birleşik Krallık', NL: 'Hollanda', FR: 'Fransa', AZ: 'Azerbaycan', CY: 'Kıbrıs', '': 'Bilinmiyor' };
+
+
+const PANEL_JS = `<script>(function(){
+// Grafik ipucu (olay devri sayesinde yenilemeden sonra da çalışır)
+function tipFor(g){var c=g.closest('.chart'),t=c&&c.querySelector('.tip');if(!t)return;var r=g.getBoundingClientRect(),cr=c.getBoundingClientRect(),d=g.getAttribute('data-d').split('-').reverse().join('.');
+t.textContent='';var b=document.createElement('b');b.textContent=Number(g.getAttribute('data-v')).toLocaleString('tr-TR')+' ziyaretçi';
+var s=document.createElement('span');s.textContent=d+' · '+Number(g.getAttribute('data-p')).toLocaleString('tr-TR')+' sayfa görüntüleme';
+t.appendChild(b);t.appendChild(s);t.style.display='block';var x=r.left-cr.left+r.width/2-t.offsetWidth/2;x=Math.max(0,Math.min(x,cr.width-t.offsetWidth));t.style.left=x+'px';t.style.top='0px';}
+function hide(e){var c=e.target.closest&&e.target.closest('.chart');if(c){var t=c.querySelector('.tip');if(t)t.style.display='none';}}
+document.addEventListener('pointerover',function(e){var g=e.target.closest&&e.target.closest('g.col');if(g)tipFor(g);});
+document.addEventListener('focusin',function(e){var g=e.target.closest&&e.target.closest('g.col');if(g)tipFor(g);});
+document.addEventListener('pointerout',function(e){if(e.target.closest&&e.target.closest('g.col')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('g.col')))hide(e);});
+document.addEventListener('focusout',hide);
+// Otomatik yenileme
+var on=true,busy=false,btn=document.getElementById('autoref'),upd=document.getElementById('lastupd');
+btn.addEventListener('click',function(){on=!on;btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'Canlı · 30 sn’de bir yenileniyor':'Otomatik yenileme durduruldu';if(on)refresh();});
+function refresh(){if(!on||busy||document.visibilityState!=='visible')return;busy=true;
+fetch(location.href,{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
+var doc=new DOMParser().parseFromString(h,'text/html'),m=doc.querySelector('main');if(!m){location.reload();return;}
+var open=document.querySelector('main details[open]')!==null;document.querySelector('main').innerHTML=m.innerHTML;
+if(open){var d=document.querySelector('main details');if(d)d.open=true;}
+var u=doc.getElementById('lastupd');if(u)upd.textContent=u.textContent;upd.classList.remove('stale');
+}).catch(function(){upd.classList.add('stale');}).then(function(){busy=false;});}
+setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
+})();</script>`;
 
 async function panel(request, env) {
   const url = new URL(request.url);
@@ -257,6 +282,7 @@ async function panel(request, env) {
   const body = `<header><div class="wrap"><span><b>Umvion İstatistik</b><small>www.umvion.com</small></span>
 <nav class="ranges" aria-label="Dönem">${[1, 7, 30, 90].map((d) => `<a href="/panel?d=${d}"${d === days ? ' aria-current="page"' : ''}>${{ 1: 'Bugün', 7: '7 gün', 30: '30 gün', 90: '90 gün' }[d]}</a>`).join('')}
 <a href="/panel/cikis">Çıkış</a></nav></div></header>
+<div class="wrap upd"><button type="button" id="autoref" aria-pressed="true"><i></i><span>Canlı · 30 sn’de bir yenileniyor</span></button><small id="lastupd">Son güncelleme: ${new Date(now + TZ_OFFSET_MIN * 60000).toISOString().slice(11, 19)}</small></div>
 <main><div class="wrap">
 <div class="row"><h1>${label}</h1><span class="live"><i></i>Şu an sitede: <b>${fmt(live.results[0].n)}</b></span></div>
 <div class="kpis">
@@ -278,7 +304,7 @@ ${listCard('Tarayıcılar', 'Ziyaretçi', browsers.results)}
 </div>
 <p class="note">Ziyaretçi sayısı çerezsiz ölçülür; aynı kişinin farklı günlerdeki ziyaretleri ayrı sayılır. Arama motoru botları sayılmaz. Saatler Türkiye saatine göredir.</p>
 </div></main>`;
-  return page(`${label} · Umvion İstatistik`, body);
+  return page(`${label} · Umvion İstatistik`, body + PANEL_JS);
 }
 
 export default {
