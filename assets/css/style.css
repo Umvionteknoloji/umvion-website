@@ -846,3 +846,14 @@ p { margin: 0; }
   .promo-body { padding: 24px 22px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .promo[open] { animation: none; } }
+
+/* UMİ odaklı yapı */
+.hero-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--white); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500;
+  box-shadow: 0 8px 20px -14px rgba(14,26,58,.35); transition: border-color .2s; max-width: 100%; }
+.hero-pill:hover { border-color: var(--blue); }
+.hero-pill > span:last-child { color: var(--blue); }
+.proof--link { text-decoration: none; transition: box-shadow .2s; }
+.proof--link:hover { box-shadow: 0 0 0 3px #d5e0fa; }
+.proof--link .more { color: var(--blue); font-weight: 600; white-space: nowrap; }
+@media (max-width: 560px) { .hero-pill { font-size: 13px; } }
