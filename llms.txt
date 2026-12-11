@@ -11,10 +11,18 @@
 ## Hizmetler
 - [Genius Open desteği](https://www.umvion.com/genius-open-destek): Toshiba (eski IBM) Genius Open POS için kurulum, bakım, kampanya tanımı ve canlıya alma (kampanya yönetimi dış kaynak hizmeti), loyalty kurulumu ve süreç yönetimi, mağaza ve web sitesi için omnichannel kampanya yönetimi, entegrasyon ve saha desteği. Umvion bağımsız bir hizmet sağlayıcıdır; Toshiba Türkiye ile 20 yılı aşkın çalışma ilişkisi vardır.
 - [RPA ve süreç otomasyonu](https://www.umvion.com/rpa-otomasyon): Fatura işleme, raporlama, veri girişi ve mutabakat için RPA ve yapay zekâ destekli otomasyon. 100.000'i aşkın fatura işlendi.
+- [Mağaza IT desteği ve POS teknik servis](https://www.umvion.com/magaza-it-destegi): Perakende mağazalar için IT desteği, POS teknik servis, anahtar teslim mağaza açılış kurulumu, network ve SD-WAN. 460 mağaza ve 1500'ü aşkın kasaya destek; 150 mağaza açılışı.
+- [IT helpdesk dış kaynak](https://www.umvion.com/it-helpdesk-dis-kaynak): Kurumsal ve perakende için outsource IT helpdesk. Standart destek saatleri 09:00–22:00, ihtiyaca göre 7/24. Çağrıları UMİ karşılar, uzman ekip çözer; tek bilet sistemi.
+- [MDM ve el terminali yönetimi](https://www.umvion.com/mdm-mobil-cihaz-yonetimi): MobileITM iş ortaklığıyla mobil cihaz yönetimi. Cihaz ve marka bağımsız; 1300'ü aşkın cihaz yönetiliyor. Flying Tiger Copenhagen, Shark&Ninja, Karaca, Jumbo, Emsan. Newland ve Point Mobile el terminalleri, Sewo etiket yazıcıları.
 - [Tüm hizmetler](https://www.umvion.com/hizmetler): Teknik destek ve helpdesk, donanım, network ve SD-WAN (Peplink, Cisco Meraki), MDM (MobileITM iş ortaklığı), web ve e-ticaret, Sellina mobil kasa, mağaza açılış ve renovasyon projeleri.
 
 ## Referanslar
 - [Referanslar](https://www.umvion.com/referanslar): Karaca, Emsan, Jumbo, Karaca Home, Pera Bulvarı, Flying Tiger Copenhagen, Shark&Ninja, Boyner ve diğer perakende markaları. Flying Tiger Türkiye'nin ilk mağazasından bu yana tüm mağazalarının IT kurulumu ve yönetimi; Shark&Ninja Türkiye'nin IT startı; bu markaların tüm mağazalarında SD-WAN projesi.
+
+## Blog
+- [Genius Open'da kampanya tanımlarken sık yapılan 7 hata](https://www.umvion.com/blog/genius-open-kampanya-hatalari)
+- [Perakendede loyalty programı kurulumu: adım adım rehber](https://www.umvion.com/blog/perakende-loyalty-programi-kurulumu)
+- [Yapay zekâ telefon asistanı mı, sesli yanıt menüsü (IVR) mü?](https://www.umvion.com/blog/yapay-zeka-telefon-asistani-mi-ivr-mi)
 
 ## Şirket
 - [Hakkımızda](https://www.umvion.com/hakkimizda)

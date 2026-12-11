@@ -147,16 +147,18 @@
   var track = function (e) { if (window.umvTrack) umvTrack(e); };
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 13.5-5.8"/><path d="M20 12v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg>';
 
+  var B = '';
+  try { var sc = document.querySelector('script[src*="assets/js/main.js"]'); B = sc.getAttribute('src').split('assets/js/main.js')[0]; } catch (e) {}
   var promo = document.createElement('dialog');
   promo.className = 'promo'; promo.id = 'umi-promo'; promo.setAttribute('aria-labelledby', 'umi-promo-title');
   promo.innerHTML =
     '<button class="modal-close" type="button" data-close aria-label="Kapat">×</button>' +
-    '<div class="promo-media"><img src="assets/img/apps/umi-tanitim.webp" alt="UMİ bir mağaza çağrısını karşılıyor ve çözüyor" width="840" height="900"></div>' +
+    '<div class="promo-media"><img src="' + B + 'assets/img/apps/umi-tanitim.webp" alt="UMİ bir mağaza çağrısını karşılıyor ve çözüyor" width="840" height="900"></div>' +
     '<div class="promo-body"><span class="new-badge">Yeni</span>' +
     '<h2 id="umi-promo-title" tabindex="-1">Tanışın: UMİ, dijital helpdesk asistanınız</h2>' +
     '<p>Helpdesk hattınıza gelen telefonları ilk çalışta karşılar, basit çağrıları adım adım çözer, gerisini özetiyle ekibinize aktarır.</p>' +
     '<p class="promo-voice">Canlı insan sesine çok yakın, doğal bir sesle konuşur. Robot gibi değil, insan gibi.</p>' +
-    '<div class="promo-actions"><a class="btn btn--primary" href="umi.html">UMİ’yi inceleyin</a><a class="btn btn--ghost" href="umi.html#demo">Demo isteyin</a></div>' +
+    '<div class="promo-actions"><a class="btn btn--primary" href="' + B + 'umi.html">UMİ’yi inceleyin</a><a class="btn btn--ghost" href="' + B + 'umi.html#demo">Demo isteyin</a></div>' +
     '<button class="promo-later" type="button" data-close>Daha sonra</button></div>';
 
   var bubble = document.createElement('div');
