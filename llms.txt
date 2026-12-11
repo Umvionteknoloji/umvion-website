@@ -9,7 +9,7 @@
 - [Sanal sekreter](https://www.umvion.com/sanal-sekreter): UMİ'nin işletmelerde telefon karşılama, mesaj alma ve çağrı aktarma için kullanımı.
 
 ## Hizmetler
-- [Genius Open desteği](https://www.umvion.com/genius-open-destek): Toshiba (eski IBM) Genius Open POS için kurulum, bakım, kampanya tanımı ve canlıya alma (kampanya yönetimi dış kaynak hizmeti), entegrasyon ve saha desteği. Umvion bağımsız bir hizmet sağlayıcıdır; Toshiba Türkiye ile 20 yılı aşkın çalışma ilişkisi vardır.
+- [Genius Open desteği](https://www.umvion.com/genius-open-destek): Toshiba (eski IBM) Genius Open POS için kurulum, bakım, kampanya tanımı ve canlıya alma (kampanya yönetimi dış kaynak hizmeti), loyalty kurulumu ve süreç yönetimi, mağaza ve web sitesi için omnichannel kampanya yönetimi, entegrasyon ve saha desteği. Umvion bağımsız bir hizmet sağlayıcıdır; Toshiba Türkiye ile 20 yılı aşkın çalışma ilişkisi vardır.
 - [RPA ve süreç otomasyonu](https://www.umvion.com/rpa-otomasyon): Fatura işleme, raporlama, veri girişi ve mutabakat için RPA ve yapay zekâ destekli otomasyon. 100.000'i aşkın fatura işlendi.
 - [Tüm hizmetler](https://www.umvion.com/hizmetler): Teknik destek ve helpdesk, donanım, network ve SD-WAN (Peplink, Cisco Meraki), MDM (MobileITM iş ortaklığı), web ve e-ticaret, Sellina mobil kasa, mağaza açılış ve renovasyon projeleri.
 

@@ -940,3 +940,23 @@ p { margin: 0; }
 @media (max-width: 560px) { .umi-bubble { right: 16px; bottom: 16px; } .umi-bubble-open { width: 60px; height: 60px; } .umi-bubble-tip { font-size: 13px; } }
 @media (max-width: 760px) { .promo-body p { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .umi-bubble-open, .umi-bubble-ring { animation: none; } .umi-bubble-ring { display: none; } }
+/* Update 39: Genius loyalty ve omnichannel */
+.loy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.loy-card .checks { margin-top: 14px; }
+.loy-step { display: inline-block; font-size: 13px; font-weight: 600; color: var(--blue); background: #eef3fd; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
+.omni { margin-top: 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; padding: 36px; border-radius: 20px; background: var(--ink); color: #fff; }
+.omni .eyebrow { color: var(--cyan); }
+.omni h3 { font-size: clamp(22px, 2.4vw, 28px); margin-top: 6px; color: #fff; }
+.omni p { margin-top: 12px; color: #c4cde0; }
+.omni-art { display: grid; justify-items: center; }
+.omni-hub { padding: 16px 26px; border-radius: 16px; background: linear-gradient(135deg, var(--cyan), var(--blue)); font-weight: 650; text-align: center; box-shadow: 0 12px 30px -10px rgba(25,184,230,.6); }
+.omni-hub small { display: block; font-weight: 500; font-size: 13px; opacity: .85; }
+.omni-lines { position: relative; width: 60%; height: 44px; }
+.omni-lines i { position: absolute; top: 0; width: 2px; height: 100%; background: repeating-linear-gradient(180deg, var(--cyan) 0 6px, transparent 6px 11px); background-size: 2px 22px; animation: omni-flow 1s linear infinite; }
+.omni-lines i:first-child { left: 18%; } .omni-lines i:last-child { right: 18%; }
+.omni-lines::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 2px; background: var(--cyan); }
+.omni-nodes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+.omni-nodes div { text-align: center; padding: 14px 10px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-weight: 600; }
+@keyframes omni-flow { to { background-position: 0 22px; } }
+@media (max-width: 860px) { .loy-grid, .omni { grid-template-columns: 1fr; } .omni { padding: 26px 22px; } }
+@media (prefers-reduced-motion: reduce) { .omni-lines i { animation: none; } }
