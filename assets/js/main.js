@@ -127,7 +127,7 @@
   }
 })();
 
-/* UMİ tanıtım penceresi (ana sayfa) ve #demo ile demo formunu açma */
+/* UMİ tanıtım penceresi (tüm sayfalar), UMİ simgesi ve #demo ile demo formunu açma */
 (function () {
   var open = function (d) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
 
@@ -137,21 +137,62 @@
     setTimeout(function () { open(demo); var n = demo.querySelector('input[name="name"]'); if (n) n.focus(); }, 300);
   }
 
-  var promo = document.getElementById('umi-promo');
-  if (!promo) return;
-  var KEY = 'umi-promo-seen', DAYS = 3, seen = 0;
-  try { seen = parseInt(localStorage.getItem(KEY) || '0', 10); } catch (e) {}
-  if (seen && Date.now() - seen < DAYS * 864e5) return;
+  // UMİ tanıtım penceresi + sağ altta hareketli UMİ simgesi.
+  // Her ziyarette (yeni sekme/oturum) pencere bir kez açılır; kapatılınca simge kalır.
+  // Simge X ile kapatılırsa o ziyaret boyunca gösterilmez. Durum sessionStorage'da tutulur.
+  if (document.querySelector('meta[name="robots"][content*="noindex"]') || document.querySelector('main[data-app]')) return;
+  var KEY = 'umi-promo', state = '';
+  try { state = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  var save = function (v) { state = v; try { sessionStorage.setItem(KEY, v); } catch (e) {} };
+  var track = function (e) { if (window.umvTrack) umvTrack(e); };
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 13.5-5.8"/><path d="M20 12v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg>';
+
+  var promo = document.createElement('dialog');
+  promo.className = 'promo'; promo.id = 'umi-promo'; promo.setAttribute('aria-labelledby', 'umi-promo-title');
+  promo.innerHTML =
+    '<button class="modal-close" type="button" data-close aria-label="Kapat">×</button>' +
+    '<div class="promo-media"><img src="assets/img/apps/umi-tanitim.webp" alt="UMİ bir mağaza çağrısını karşılıyor ve çözüyor" width="840" height="900"></div>' +
+    '<div class="promo-body"><span class="new-badge">Yeni</span>' +
+    '<h2 id="umi-promo-title" tabindex="-1">Tanışın: UMİ, dijital helpdesk asistanınız</h2>' +
+    '<p>Helpdesk hattınıza gelen telefonları ilk çalışta karşılar, basit çağrıları adım adım çözer, gerisini özetiyle ekibinize aktarır.</p>' +
+    '<p class="promo-voice">Canlı insan sesine çok yakın, doğal bir sesle konuşur. Robot gibi değil, insan gibi.</p>' +
+    '<div class="promo-actions"><a class="btn btn--primary" href="umi.html">UMİ’yi inceleyin</a><a class="btn btn--ghost" href="umi.html#demo">Demo isteyin</a></div>' +
+    '<button class="promo-later" type="button" data-close>Daha sonra</button></div>';
+
+  var bubble = document.createElement('div');
+  bubble.className = 'umi-bubble'; bubble.hidden = true;
+  bubble.innerHTML =
+    '<span class="umi-bubble-tip" aria-hidden="true">Ben UMİ, tanışalım mı?</span>' +
+    '<button class="umi-bubble-open" type="button" aria-label="UMİ tanıtımını aç"><span class="umi-bubble-ring"></span><span class="umi-bubble-ring umi-bubble-ring--2"></span>' + ICON + '</button>' +
+    '<button class="umi-bubble-x" type="button" aria-label="UMİ simgesini kapat">×</button>';
+  document.body.appendChild(promo); document.body.appendChild(bubble);
+
+  var showBubble = function () {
+    bubble.hidden = false;
+    requestAnimationFrame(function () { bubble.classList.add('is-in'); });
+    setTimeout(function () { bubble.classList.add('tip-done'); }, 6000);
+  };
+  var openPromo = function () {
+    bubble.classList.remove('is-in'); bubble.hidden = true;
+    open(promo); var h = promo.querySelector('h2'); if (h) h.focus();
+    track('umi-popup-acildi');
+  };
 
   promo.addEventListener('click', function (e) {
     if (e.target === promo || e.target.closest('[data-close]')) promo.close();
   });
-  promo.addEventListener('close', function () {
-    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-  });
+  promo.addEventListener('close', function () { if (state !== 'hidden') { save('bubble'); showBubble(); } });
   promo.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (window.umvTrack) umvTrack('umi-popup-tikla'); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+    a.addEventListener('click', function () { track('umi-popup-tikla'); save('bubble'); });
   });
-  setTimeout(function () { open(promo); if (window.umvTrack) umvTrack('umi-popup-acildi'); }, 1200);
+  bubble.querySelector('.umi-bubble-open').addEventListener('click', openPromo);
+  bubble.querySelector('.umi-bubble-x').addEventListener('click', function () {
+    save('hidden'); bubble.classList.remove('is-in');
+    setTimeout(function () { bubble.hidden = true; }, 250);
+  });
+
+  if (state === 'hidden') return;
+  if (state === 'bubble') { showBubble(); return; }
+  save('bubble');
+  setTimeout(openPromo, 1200);
 })();

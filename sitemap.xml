@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.umvion.com/</loc></url>
-  <url><loc>https://www.umvion.com/hizmetler</loc></url>
-  <url><loc>https://www.umvion.com/umi</loc></url>
-  <url><loc>https://www.umvion.com/hakkimizda</loc></url>
-  <url><loc>https://www.umvion.com/referanslar</loc></url>
-  <url><loc>https://www.umvion.com/iletisim</loc></url>
-  <url><loc>https://www.umvion.com/gizlilik-politikasi</loc></url>
-  <url><loc>https://www.umvion.com/teslimat-ve-iade</loc></url>
-  <url><loc>https://www.umvion.com/mesafeli-hizmet-sozlesmesi</loc></url>
+  <url><loc>https://www.umvion.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.umvion.com/umi</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.umvion.com/sanal-sekreter</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.umvion.com/genius-open-destek</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.umvion.com/rpa-otomasyon</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.umvion.com/hizmetler</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.umvion.com/referanslar</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.umvion.com/hakkimizda</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.umvion.com/iletisim</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.umvion.com/gizlilik-politikasi</loc><lastmod>2026-12-11</lastmod><priority>0.2</priority></url>
+  <url><loc>https://www.umvion.com/teslimat-ve-iade</loc><lastmod>2026-12-11</lastmod><priority>0.2</priority></url>
+  <url><loc>https://www.umvion.com/mesafeli-hizmet-sozlesmesi</loc><lastmod>2026-12-11</lastmod><priority>0.2</priority></url>
 </urlset>

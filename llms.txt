@@ -1,0 +1,21 @@
+# Umvion Teknoloji
+
+> İstanbul merkezli kurumsal ve perakende IT çözüm ortağı. 26 yıllık mühendislik ve yazılım tecrübesi; 400'ü aşkın mağazada saha desteği ve 1500'ü aşkın yönetilen POS sistemi. Yeni ürünü UMİ, yapay zekâ destekli dijital helpdesk asistanı ve sanal sekreterdir.
+
+İletişim: info@umvion.com · +90 212 807 17 74 · Üniversite Mah. Sarıgül Sok. İstanbul Teknokent No:37/1 İç Kapı No:46, 34320 Avcılar / İstanbul
+
+## Ürün
+- [UMİ Dijital Helpdesk](https://www.umvion.com/umi): Helpdesk hattına gelen telefonları yapay zekâ ile karşılar, basit çağrıları çözer, çözemediğini özetiyle ekibe aktarır. Canlı insan sesine çok yakın, doğal bir sesle konuşur (robotik değil). Çok dillidir: arayanın diline otomatik geçer.
+- [Sanal sekreter](https://www.umvion.com/sanal-sekreter): UMİ'nin işletmelerde telefon karşılama, mesaj alma ve çağrı aktarma için kullanımı.
+
+## Hizmetler
+- [Genius Open desteği](https://www.umvion.com/genius-open-destek): Toshiba (eski IBM) Genius Open POS için kurulum, bakım, kampanya tanımı ve canlıya alma (kampanya yönetimi dış kaynak hizmeti), entegrasyon ve saha desteği. Umvion bağımsız bir hizmet sağlayıcıdır; Toshiba Türkiye ile 20 yılı aşkın çalışma ilişkisi vardır.
+- [RPA ve süreç otomasyonu](https://www.umvion.com/rpa-otomasyon): Fatura işleme, raporlama, veri girişi ve mutabakat için RPA ve yapay zekâ destekli otomasyon. 100.000'i aşkın fatura işlendi.
+- [Tüm hizmetler](https://www.umvion.com/hizmetler): Teknik destek ve helpdesk, donanım, network ve SD-WAN (Peplink, Cisco Meraki), MDM (MobileITM iş ortaklığı), web ve e-ticaret, Sellina mobil kasa, mağaza açılış ve renovasyon projeleri.
+
+## Referanslar
+- [Referanslar](https://www.umvion.com/referanslar): Karaca, Emsan, Jumbo, Karaca Home, Pera Bulvarı, Flying Tiger Copenhagen, Shark&Ninja, Boyner ve diğer perakende markaları. Flying Tiger Türkiye'nin ilk mağazasından bu yana tüm mağazalarının IT kurulumu ve yönetimi; Shark&Ninja Türkiye'nin IT startı; bu markaların tüm mağazalarında SD-WAN projesi.
+
+## Şirket
+- [Hakkımızda](https://www.umvion.com/hakkimizda)
+- [İletişim](https://www.umvion.com/iletisim)
