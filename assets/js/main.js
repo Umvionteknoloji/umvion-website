@@ -153,7 +153,7 @@
   promo.className = 'promo'; promo.id = 'umi-promo'; promo.setAttribute('aria-labelledby', 'umi-promo-title');
   promo.innerHTML =
     '<button class="modal-close" type="button" data-close aria-label="Kapat">×</button>' +
-    '<div class="promo-media"><img src="' + B + 'assets/img/apps/umi-tanitim.webp" alt="UMİ bir mağaza çağrısını karşılıyor ve çözüyor" width="840" height="900"></div>' +
+    '<div class="promo-media"><img src="' + B + 'assets/img/apps/umi-tanitim.webp?v=2" alt="UMİ bir mağaza çağrısını karşılıyor ve çözüyor" width="840" height="900"></div>' +
     '<div class="promo-body"><span class="new-badge">Yeni</span>' +
     '<h2 id="umi-promo-title" tabindex="-1">Tanışın: UMİ, dijital helpdesk asistanınız</h2>' +
     '<p>Helpdesk hattınıza gelen telefonları ilk çalışta karşılar, basit çağrıları adım adım çözer, gerisini özetiyle ekibinize aktarır.</p>' +
