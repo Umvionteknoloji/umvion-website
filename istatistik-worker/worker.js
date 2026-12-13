@@ -64,6 +64,8 @@ async function ensureSchema(db) {
     db.prepare('CREATE INDEX IF NOT EXISTS hits_day ON hits(day)'),
     db.prepare('CREATE INDEX IF NOT EXISTS hits_ts ON hits(ts)'),
   ]);
+  // şehir sütunu sonradan eklendi; varsa hata verir, yok sayılır
+  try { await db.prepare('ALTER TABLE hits ADD COLUMN city TEXT').run(); } catch (e) {}
   schemaReady = true;
 }
 
@@ -108,8 +110,8 @@ async function track(request, env) {
   const salt = await sha256hex('umvion-salt|' + (env.PANEL_PASSWORD || '') + '|' + day);
   const visitor = (await sha256hex(salt + '|' + ip + '|' + ua)).slice(0, 16);
   await ensureSchema(env.DB);
-  await env.DB.prepare('INSERT INTO hits (ts, day, kind, path, ref, country, device, browser, visitor) VALUES (?,?,?,?,?,?,?,?,?)')
-    .bind(now, day, kind, cleanPath(d.p), kind === 'pv' ? refHost(d.r) : '', (request.cf && request.cf.country) || '', deviceOf(ua, +d.w || 0), browserOf(ua), visitor)
+  await env.DB.prepare('INSERT INTO hits (ts, day, kind, path, ref, country, city, device, browser, visitor) VALUES (?,?,?,?,?,?,?,?,?,?)')
+    .bind(now, day, kind, cleanPath(d.p), kind === 'pv' ? refHost(d.r) : '', (request.cf && request.cf.country) || '', ((request.cf && request.cf.city) || '').slice(0, 60), deviceOf(ua, +d.w || 0), browserOf(ua), visitor)
     .run();
   return ok;
 }
@@ -219,7 +221,18 @@ function dailyChart(series) {
 const PAGE_NAMES = { '/': 'Ana sayfa', '/umi': 'Dijital Helpdesk (UMİ)', '/hizmetler': 'Hizmetlerimiz', '/hakkimizda': 'Hakkımızda', '/referanslar': 'Referanslar',
   '/iletisim': 'İletişim', '/peplink-lisans': 'Peplink lisans', '/tima': 'Tima', '/visita': 'Visita', '/offerta': 'Offerta', '/spesa': 'Spesa',
   '/gizlilik-politikasi': 'Gizlilik politikası', '/teslimat-ve-iade': 'Teslimat ve iade', '/mesafeli-hizmet-sozlesmesi': 'Mesafeli hizmet sözleşmesi' };
-const COUNTRY = { TR: 'Türkiye', DE: 'Almanya', US: 'ABD', GB: 'Birleşik Krallık', NL: 'Hollanda', FR: 'Fransa', AZ: 'Azerbaycan', CY: 'Kıbrıs', '': 'Bilinmiyor' };
+const COUNTRY = { TR: 'Türkiye', DE: 'Almanya', US: 'ABD', GB: 'Birleşik Krallık', NL: 'Hollanda', FR: 'Fransa', AZ: 'Azerbaycan', CY: 'Kıbrıs', CA: 'Kanada', '': 'Bilinmiyor' };
+let regionNames = null;
+try { regionNames = new Intl.DisplayNames(['tr'], { type: 'region' }); } catch (e) {}
+function countryName(k) {
+  if (COUNTRY[k]) return COUNTRY[k];
+  try { return (regionNames && regionNames.of(k)) || k; } catch (e) { return k; }
+}
+const CITY_TR = { Istanbul: 'İstanbul', Izmir: 'İzmir', Eskisehir: 'Eskişehir', Sanliurfa: 'Şanlıurfa', Mugla: 'Muğla', Canakkale: 'Çanakkale', Corum: 'Çorum', Usak: 'Uşak', Diyarbakir: 'Diyarbakır', Kirklareli: 'Kırklareli', Tekirdag: 'Tekirdağ', Kutahya: 'Kütahya', Aydin: 'Aydın', Balikesir: 'Balıkesir' };
+function cityLabel(k) {
+  const [city, cc] = String(k).split('|');
+  return (CITY_TR[city] || city || 'Bilinmiyor') + (cc ? ' · ' + countryName(cc) : '');
+}
 
 
 const PANEL_JS = `<script>(function(){
@@ -256,13 +269,14 @@ async function panel(request, env) {
   await ensureSchema(env.DB);
   const db = env.DB;
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const [tot, prev, daily, pages, refs, countries, devices, browsers, events, live] = await db.batch([
+  const [tot, prev, daily, pages, refs, countries, cities, devices, browsers, events, live] = await db.batch([
     q(`SELECT COUNT(*) pv, COUNT(DISTINCT day||visitor) v FROM hits WHERE kind='pv' AND day>=?`, from),
     q(`SELECT COUNT(*) pv, COUNT(DISTINCT day||visitor) v FROM hits WHERE kind='pv' AND day>=? AND day<=?`, prevFrom, prevTo),
     q(`SELECT day d, COUNT(DISTINCT visitor) v, COUNT(*) p FROM hits WHERE kind='pv' AND day>=? GROUP BY day`, from),
     q(`SELECT path k, COUNT(*) n FROM hits WHERE kind='pv' AND day>=? GROUP BY path ORDER BY n DESC LIMIT 10`, from),
     q(`SELECT ref k, COUNT(DISTINCT day||visitor) n FROM hits WHERE kind='pv' AND day>=? GROUP BY ref ORDER BY n DESC LIMIT 10`, from),
     q(`SELECT country k, COUNT(DISTINCT day||visitor) n FROM hits WHERE kind='pv' AND day>=? GROUP BY country ORDER BY n DESC LIMIT 8`, from),
+    q(`SELECT COALESCE(city,'')||'|'||country k, COUNT(DISTINCT day||visitor) n FROM hits WHERE kind='pv' AND day>=? AND city IS NOT NULL AND city!='' GROUP BY k ORDER BY n DESC LIMIT 12`, from),
     q(`SELECT device k, COUNT(DISTINCT day||visitor) n FROM hits WHERE kind='pv' AND day>=? GROUP BY device ORDER BY n DESC`, from),
     q(`SELECT browser k, COUNT(DISTINCT day||visitor) n FROM hits WHERE kind='pv' AND day>=? GROUP BY browser ORDER BY n DESC`, from),
     q(`SELECT kind k, COUNT(*) n FROM hits WHERE kind!='pv' AND day>=? GROUP BY kind ORDER BY n DESC`, from),
@@ -297,8 +311,11 @@ ${listCard('En çok görüntülenen sayfalar', 'Sayfa görüntüleme', pages.res
 ${listCard('Ziyaretçilerin geldiği yerler', 'Ziyaretçi · “Doğrudan”: adresi yazarak veya yer imiyle gelenler', refs.results, (k) => k || 'Doğrudan')}
 </div>
 ${listCard('Olaylar', 'Formlar, demo talepleri ve tanıtım penceresi', Object.keys(EVENTS).map((k) => ({ k, n: evMap[k] || 0 })).filter((r) => r.n > 0), (k) => EVENTS[k] || k)}
-<div class="grid3">
-${listCard('Ülkeler', 'Ziyaretçi', countries.results, (k) => COUNTRY[k] || k)}
+<div class="grid2">
+${listCard('Ülkeler', 'Ziyaretçi', countries.results, countryName)}
+${listCard('Şehirler', 'Ziyaretçi · IP adresine göre yaklaşık konum', cities.results, cityLabel)}
+</div>
+<div class="grid2">
 ${listCard('Cihazlar', 'Ziyaretçi', devices.results)}
 ${listCard('Tarayıcılar', 'Ziyaretçi', browsers.results)}
 </div>
