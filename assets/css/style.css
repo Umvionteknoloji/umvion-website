@@ -987,3 +987,9 @@ p { margin: 0; }
 .post-card .more { color: var(--blue); font-weight: 600; font-size: 15px; }
 @media (max-width: 960px) { .post-list { grid-template-columns: 1fr; } .article { font-size: 17px; } }
 .section--mist .tags li { background: var(--white); border: 1px solid var(--line); }
+
+/* Ana sayfa öne çıkan çözüm bağlantıları */
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.quick-links a { font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s; }
+.quick-links a:hover { border-color: var(--blue); color: var(--blue); }
+.article-related p + p { margin-top: 10px; }
