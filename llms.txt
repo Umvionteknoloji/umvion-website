@@ -20,6 +20,7 @@
 - [Referanslar](https://www.umvion.com/referanslar): Karaca, Emsan, Jumbo, Karaca Home, Pera Bulvarı, Flying Tiger Copenhagen, Shark&Ninja, Boyner ve diğer perakende markaları. Flying Tiger Türkiye'nin ilk mağazasından bu yana tüm mağazalarının IT kurulumu ve yönetimi; Shark&Ninja Türkiye'nin IT startı; bu markaların tüm mağazalarında SD-WAN projesi.
 
 ## Blog
+- [Yılbaşı ve indirim dönemine mağaza IT'si nasıl hazırlanır? 10 maddelik kontrol listesi](https://www.umvion.com/blog/yilbasi-magaza-it-kontrol-listesi)
 - [Genius Open'da kampanya tanımlarken sık yapılan 7 hata](https://www.umvion.com/blog/genius-open-kampanya-hatalari)
 - [Perakendede loyalty programı kurulumu: adım adım rehber](https://www.umvion.com/blog/perakende-loyalty-programi-kurulumu)
 - [Yapay zekâ telefon asistanı mı, sesli yanıt menüsü (IVR) mü?](https://www.umvion.com/blog/yapay-zeka-telefon-asistani-mi-ivr-mi)
