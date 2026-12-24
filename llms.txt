@@ -28,3 +28,17 @@
 ## Şirket
 - [Hakkımızda](https://www.umvion.com/hakkimizda)
 - [İletişim](https://www.umvion.com/iletisim)
+
+## English
+- [Umvion Technology (English)](https://www.umvion.com/en/): End-to-end IT partner for corporate and retail: helpdesk, Genius Open POS, SD-WAN, RPA, MDM and UMİ, the AI helpdesk assistant.
+- [Services](https://www.umvion.com/en/services)
+- [UMİ digital helpdesk](https://www.umvion.com/en/umi)
+- [Retail store IT support](https://www.umvion.com/en/retail-store-it-support)
+- [Genius Open support](https://www.umvion.com/en/genius-open-support)
+- [IT helpdesk outsourcing](https://www.umvion.com/en/it-helpdesk-outsourcing)
+- [MDM and handheld terminals](https://www.umvion.com/en/mdm-mobile-device-management)
+- [RPA and process automation](https://www.umvion.com/en/rpa-automation)
+- [Virtual receptionist](https://www.umvion.com/en/virtual-receptionist)
+- [References](https://www.umvion.com/en/references)
+- [About us](https://www.umvion.com/en/about)
+- [Contact](https://www.umvion.com/en/contact)
